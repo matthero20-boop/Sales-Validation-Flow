@@ -1,0 +1,5 @@
+# Raw exports from Make hold real IDs and client names: run scripts/sanitize.py, commit the output only.
+*.raw.json
+raw/
+scripts/sanitize.local.json
+.DS_Store

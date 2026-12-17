@@ -1,0 +1,3024 @@
+{
+  "name": "XPA - Sales Validation",
+  "flow": [
+    {
+      "id": 2,
+      "module": "google-sheets:filterRows",
+      "version": 2,
+      "parameters": {
+        "__IMTCONN__": 7948022
+      },
+      "mapper": {
+        "from": "drive",
+        "limit": "1",
+        "filter": [
+          [
+            {
+              "a": "A",
+              "b": "your test client name",
+              "o": "text:equal"
+            }
+          ]
+        ],
+        "sheetId": "July-Sep",
+        "sortOrder": "asc",
+        "spreadsheetId": "YOUR_SPREADSHEET_ID",
+        "tableFirstRow": "A1:Z1",
+        "includesHeaders": true,
+        "valueRenderOption": "FORMATTED_VALUE",
+        "dateTimeRenderOption": "FORMATTED_STRING"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 450
+        },
+        "restore": {
+          "expect": {
+            "from": {
+              "label": "Select from My Drive"
+            },
+            "orderBy": {
+              "mode": "chose"
+            },
+            "sheetId": {
+              "mode": "chose",
+              "label": "July-Sep"
+            },
+            "sortOrder": {
+              "mode": "chose",
+              "label": "Ascending"
+            },
+            "spreadsheetId": {
+              "mode": "chose",
+              "label": "Karisa-Sales-Tracker-XPA"
+            },
+            "tableFirstRow": {
+              "label": "A-Z"
+            },
+            "includesHeaders": {
+              "mode": "chose",
+              "label": "Yes"
+            },
+            "valueRenderOption": {
+              "mode": "chose",
+              "label": "Formatted value"
+            },
+            "dateTimeRenderOption": {
+              "mode": "chose",
+              "label": "Formatted string"
+            }
+          },
+          "parameters": {
+            "__IMTCONN__": {
+              "data": {
+                "scoped": "true",
+                "connection": "google"
+              },
+              "label": "Wassabi Google Connection (you@example.com)"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:google",
+            "label": "Connection",
+            "required": true
+          }
+        ],
+        "expect": [
+          {
+            "name": "from",
+            "type": "select",
+            "label": "Search Method",
+            "required": true,
+            "validate": {
+              "enum": [
+                "drive",
+                "share"
+              ]
+            }
+          },
+          {
+            "name": "valueRenderOption",
+            "type": "select",
+            "label": "Value render option",
+            "validate": {
+              "enum": [
+                "FORMATTED_VALUE",
+                "UNFORMATTED_VALUE",
+                "FORMULA"
+              ]
+            }
+          },
+          {
+            "name": "dateTimeRenderOption",
+            "type": "select",
+            "label": "Date and time render option",
+            "validate": {
+              "enum": [
+                "SERIAL_NUMBER",
+                "FORMATTED_STRING"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "type": "uinteger",
+            "label": "Limit"
+          },
+          {
+            "name": "spreadsheetId",
+            "type": "select",
+            "label": "Spreadsheet Name",
+            "required": true
+          },
+          {
+            "name": "sheetId",
+            "type": "select",
+            "label": "Sheet Name",
+            "required": true
+          },
+          {
+            "name": "includesHeaders",
+            "type": "select",
+            "label": "Table contains headers",
+            "required": true,
+            "validate": {
+              "enum": [
+                true,
+                false
+              ]
+            }
+          },
+          {
+            "name": "tableFirstRow",
+            "type": "select",
+            "label": "Column range",
+            "required": true,
+            "validate": {
+              "enum": [
+                "A1:Z1",
+                "A1:BZ1",
+                "A1:CZ1",
+                "A1:DZ1",
+                "A1:MZ1",
+                "A1:ZZ1",
+                "A1:AZZ1",
+                "A1:BZZ1",
+                "A1:CZZ1",
+                "A1:DZZ1",
+                "A1:MZZ1",
+                "A1:ZZZ1"
+              ]
+            }
+          },
+          {
+            "name": "filter",
+            "type": "filter",
+            "label": "Filter",
+            "options": "rpc://google-sheets/2/rpcGetFilterKeys?includesHeaders=true"
+          },
+          {
+            "name": "orderBy",
+            "type": "select",
+            "label": "Order by"
+          },
+          {
+            "name": "sortOrder",
+            "type": "select",
+            "label": "Sort order",
+            "validate": {
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          }
+        ],
+        "interface": [
+          {
+            "name": "__IMTLENGTH__",
+            "type": "uinteger",
+            "label": "Total number of bundles"
+          },
+          {
+            "name": "__IMTINDEX__",
+            "type": "uinteger",
+            "label": "Bundle order position"
+          },
+          {
+            "name": "__ROW_NUMBER__",
+            "type": "number",
+            "label": "Row number"
+          },
+          {
+            "name": "__SPREADSHEET_ID__",
+            "type": "text",
+            "label": "Spreadsheet ID"
+          },
+          {
+            "name": "__SHEET__",
+            "type": "text",
+            "label": "Sheet"
+          },
+          {
+            "name": "0",
+            "type": "text",
+            "label": "I also see there's about 52.  (A)"
+          },
+          {
+            "name": "1",
+            "type": "text",
+            "label": "Team Sport (B)"
+          },
+          {
+            "name": "2",
+            "type": "text",
+            "label": "Existing Customer/New Customer (C)"
+          },
+          {
+            "name": "3",
+            "type": "text",
+            "label": "Paid Amount (D)"
+          },
+          {
+            "name": "4",
+            "type": "text",
+            "label": "percentage (E)"
+          },
+          {
+            "name": "5",
+            "type": "text",
+            "label": "commission (F)"
+          },
+          {
+            "name": "6",
+            "type": "text",
+            "label": "Paid date (G)"
+          },
+          {
+            "name": "7",
+            "type": "text",
+            "label": "Closed Sale (H)"
+          },
+          {
+            "name": "8",
+            "type": "text",
+            "label": "Shipped to us (I)"
+          },
+          {
+            "name": "9",
+            "type": "text",
+            "label": "Delivered (J)"
+          },
+          {
+            "name": "10",
+            "type": "text",
+            "label": "Comment (K)"
+          },
+          {
+            "name": "11",
+            "type": "text",
+            "label": "(L)"
+          },
+          {
+            "name": "12",
+            "type": "text",
+            "label": "(M)"
+          },
+          {
+            "name": "13",
+            "type": "text",
+            "label": "(N)"
+          },
+          {
+            "name": "14",
+            "type": "text",
+            "label": "(O)"
+          },
+          {
+            "name": "15",
+            "type": "text",
+            "label": "(P)"
+          },
+          {
+            "name": "16",
+            "type": "text",
+            "label": "(Q)"
+          },
+          {
+            "name": "17",
+            "type": "text",
+            "label": "(R)"
+          },
+          {
+            "name": "18",
+            "type": "text",
+            "label": "(S)"
+          },
+          {
+            "name": "19",
+            "type": "text",
+            "label": "(T)"
+          },
+          {
+            "name": "20",
+            "type": "text",
+            "label": "(U)"
+          },
+          {
+            "name": "21",
+            "type": "text",
+            "label": "(V)"
+          },
+          {
+            "name": "22",
+            "type": "text",
+            "label": "(W)"
+          },
+          {
+            "name": "23",
+            "type": "text",
+            "label": "(X)"
+          },
+          {
+            "name": "24",
+            "type": "text",
+            "label": "(Y)"
+          },
+          {
+            "name": "25",
+            "type": "text",
+            "label": "(Z)"
+          }
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "module": "close-crm:ActionGetCall",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": 8317534
+      },
+      "mapper": {
+        "id": "YOUR_TEST_CALL_ID"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 450
+        },
+        "restore": {
+          "expect": {
+            "id": {
+              "mode": "edit"
+            }
+          },
+          "parameters": {
+            "__IMTCONN__": {
+              "data": {
+                "scoped": "true",
+                "connection": "close-crm"
+              },
+              "label": "XPR Gear Close.CRM (you@example.com)"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:close-crm",
+            "label": "Connection",
+            "required": true
+          }
+        ],
+        "expect": [
+          {
+            "mode": "edit",
+            "name": "id",
+            "type": "select",
+            "label": "Call ID",
+            "required": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "module": "close-crm:UniversallMakeAnAPICall",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": 8290053
+      },
+      "mapper": {
+        "qs": [
+          {}
+        ],
+        "url": "/api/v1/activity/call/{{12.id}}/?_fields=recording_transcript,transcripts,summary_text",
+        "method": "GET",
+        "headers": [
+          {}
+        ]
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 450
+        },
+        "restore": {
+          "expect": {
+            "qs": {
+              "mode": "chose",
+              "items": [
+                null
+              ]
+            },
+            "method": {
+              "mode": "chose",
+              "label": "GET"
+            },
+            "headers": {
+              "mode": "chose",
+              "items": [
+                null
+              ]
+            }
+          },
+          "parameters": {
+            "__IMTCONN__": {
+              "data": {
+                "scoped": "true",
+                "connection": "close-crm"
+              },
+              "label": "XPA Close CRM connection (you@example.com)"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:close-crm",
+            "label": "Connection",
+            "required": true
+          }
+        ],
+        "expect": [
+          {
+            "name": "url",
+            "type": "text",
+            "label": "URL",
+            "required": true
+          },
+          {
+            "name": "method",
+            "type": "select",
+            "label": "Method",
+            "required": true,
+            "validate": {
+              "enum": [
+                "GET",
+                "POST",
+                "PUT",
+                "PATCH",
+                "DELETE"
+              ]
+            }
+          },
+          {
+            "name": "headers",
+            "spec": [
+              {
+                "name": "key",
+                "type": "text",
+                "label": "Key"
+              },
+              {
+                "name": "value",
+                "type": "text",
+                "label": "Value"
+              }
+            ],
+            "type": "array",
+            "label": "Headers"
+          },
+          {
+            "name": "qs",
+            "spec": [
+              {
+                "name": "key",
+                "type": "text",
+                "label": "Key"
+              },
+              {
+                "name": "value",
+                "type": "text",
+                "label": "Value"
+              }
+            ],
+            "type": "array",
+            "label": "Query String"
+          },
+          {
+            "name": "body",
+            "type": "any",
+            "label": "Body"
+          }
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "module": "close-crm:getALead",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": 8317534
+      },
+      "mapper": {
+        "id": "{{12.lead_id}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 450
+        },
+        "restore": {
+          "expect": {
+            "id": {
+              "mode": "edit"
+            }
+          },
+          "parameters": {
+            "__IMTCONN__": {
+              "data": {
+                "scoped": "true",
+                "connection": "close-crm"
+              },
+              "label": "XPR Gear Close.CRM (you@example.com)"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:close-crm",
+            "label": "Connection",
+            "required": true
+          }
+        ],
+        "expect": [
+          {
+            "mode": "edit",
+            "name": "id",
+            "type": "select",
+            "label": "Lead ID",
+            "required": true
+          }
+        ],
+        "interface": [
+          {
+            "name": "addresses",
+            "spec": {
+              "spec": [
+                {
+                  "name": "state",
+                  "type": "text",
+                  "label": "State"
+                },
+                {
+                  "name": "zipcode",
+                  "type": "text",
+                  "label": "ZIP Code"
+                },
+                {
+                  "name": "address_2",
+                  "type": "text",
+                  "label": "Address 2"
+                },
+                {
+                  "name": "address_1",
+                  "type": "text",
+                  "label": "Address 1"
+                },
+                {
+                  "name": "country",
+                  "type": "text",
+                  "label": "Country"
+                },
+                {
+                  "name": "city",
+                  "type": "text",
+                  "label": "City"
+                },
+                {
+                  "name": "label",
+                  "type": "text",
+                  "label": "Label"
+                }
+              ],
+              "type": "collection"
+            },
+            "type": "array",
+            "label": "Addresses"
+          },
+          {
+            "name": "tasks",
+            "spec": {
+              "spec": [
+                {
+                  "name": "assigned_to",
+                  "type": "text",
+                  "label": "Assigned to"
+                },
+                {
+                  "name": "view",
+                  "type": "text",
+                  "label": "View"
+                },
+                {
+                  "name": "id",
+                  "type": "text",
+                  "label": "ID"
+                },
+                {
+                  "name": "created_by",
+                  "type": "text",
+                  "label": "Created by"
+                },
+                {
+                  "name": "date",
+                  "type": "date",
+                  "label": "Date"
+                },
+                {
+                  "name": "lead_name",
+                  "type": "text",
+                  "label": "Lead Name"
+                },
+                {
+                  "name": "object_id",
+                  "type": "text",
+                  "label": "Object ID"
+                },
+                {
+                  "name": "contact_id",
+                  "type": "text",
+                  "label": "Contact ID"
+                },
+                {
+                  "name": "text",
+                  "type": "text",
+                  "label": "Text"
+                },
+                {
+                  "name": "contact_name",
+                  "type": "text",
+                  "label": "Contact Name"
+                },
+                {
+                  "name": "date_created",
+                  "type": "date",
+                  "label": "Date Created"
+                },
+                {
+                  "name": "_type",
+                  "type": "text",
+                  "label": "Type"
+                },
+                {
+                  "name": "object_type",
+                  "type": "text",
+                  "label": "Object Type"
+                },
+                {
+                  "name": "is_dateless",
+                  "type": "boolean",
+                  "label": "Is Dateless"
+                },
+                {
+                  "name": "assigned_to_name",
+                  "type": "text",
+                  "label": "Assigned to Name"
+                },
+                {
+                  "name": "lead_id",
+                  "type": "text",
+                  "label": "Lead ID"
+                },
+                {
+                  "name": "organization_id",
+                  "type": "text",
+                  "label": "Organization ID"
+                },
+                {
+                  "name": "due_date",
+                  "type": "date",
+                  "label": "Due Date"
+                },
+                {
+                  "name": "created_by_name",
+                  "type": "text",
+                  "label": "Created by Name"
+                },
+                {
+                  "name": "date_updated",
+                  "type": "date",
+                  "label": "Date Updated"
+                },
+                {
+                  "name": "updated_by",
+                  "type": "text",
+                  "label": "Updated by"
+                },
+                {
+                  "name": "updated_by_name",
+                  "type": "text",
+                  "label": "Updated by Name"
+                },
+                {
+                  "name": "is_complete",
+                  "type": "boolean",
+                  "label": "Is Complete"
+                }
+              ],
+              "type": "collection"
+            },
+            "type": "array",
+            "label": "Tasks"
+          },
+          {
+            "name": "integration_links",
+            "spec": {
+              "spec": [
+                {
+                  "name": "name",
+                  "type": "text",
+                  "label": "Name"
+                },
+                {
+                  "name": "url",
+                  "type": "url",
+                  "label": "URL"
+                }
+              ],
+              "type": "collection"
+            },
+            "type": "array",
+            "label": "Integration Links"
+          },
+          {
+            "name": "id",
+            "type": "text",
+            "label": "Lead ID"
+          },
+          {
+            "name": "display_name",
+            "type": "text",
+            "label": "Display Name"
+          },
+          {
+            "name": "updated_by_name",
+            "type": "text",
+            "label": "Updated by Name"
+          },
+          {
+            "name": "custom",
+            "spec": [],
+            "type": "collection",
+            "label": "Custom"
+          },
+          {
+            "name": "opportunities",
+            "type": "array",
+            "label": "Opportunities"
+          },
+          {
+            "name": "date_created",
+            "type": "date",
+            "label": "Date Created"
+          },
+          {
+            "name": "organization_id",
+            "type": "text",
+            "label": "Organization ID"
+          },
+          {
+            "name": "contacts",
+            "spec": {
+              "spec": [
+                {
+                  "name": "organization_id",
+                  "type": "text",
+                  "label": "Organization ID"
+                },
+                {
+                  "name": "phones",
+                  "spec": {
+                    "spec": [
+                      {
+                        "name": "phone_formatted",
+                        "type": "text",
+                        "label": "Phone Formatted"
+                      },
+                      {
+                        "name": "country",
+                        "type": "text",
+                        "label": "Country"
+                      },
+                      {
+                        "name": "phone",
+                        "type": "text",
+                        "label": "Phone"
+                      },
+                      {
+                        "name": "type",
+                        "type": "text",
+                        "label": "Type"
+                      }
+                    ],
+                    "type": "collection"
+                  },
+                  "type": "array",
+                  "label": "Phones"
+                },
+                {
+                  "name": "lead_id",
+                  "type": "text",
+                  "label": "Lead ID"
+                },
+                {
+                  "name": "date_updated",
+                  "type": "date",
+                  "label": "Date Updated"
+                },
+                {
+                  "name": "urls",
+                  "type": "array",
+                  "label": "URLs"
+                },
+                {
+                  "name": "updated_by",
+                  "type": "text",
+                  "label": "Updated by"
+                },
+                {
+                  "name": "id",
+                  "type": "text",
+                  "label": "ID"
+                },
+                {
+                  "name": "title",
+                  "type": "text",
+                  "label": "Title"
+                },
+                {
+                  "name": "emails",
+                  "spec": {
+                    "spec": [
+                      {
+                        "name": "type",
+                        "type": "text",
+                        "label": "Type"
+                      },
+                      {
+                        "name": "email",
+                        "type": "email",
+                        "label": "Email"
+                      }
+                    ],
+                    "type": "collection"
+                  },
+                  "type": "array",
+                  "label": "Emails"
+                },
+                {
+                  "name": "display_name",
+                  "type": "text",
+                  "label": "Display Name"
+                },
+                {
+                  "name": "name",
+                  "type": "text",
+                  "label": "Name"
+                },
+                {
+                  "name": "created_by",
+                  "type": "text",
+                  "label": "Created by"
+                },
+                {
+                  "name": "integration_links",
+                  "spec": {
+                    "spec": [
+                      {
+                        "name": "name",
+                        "type": "text",
+                        "label": "Name"
+                      },
+                      {
+                        "name": "url",
+                        "type": "text",
+                        "label": "URL"
+                      }
+                    ],
+                    "type": "collection"
+                  },
+                  "type": "array",
+                  "label": "Integration Links"
+                },
+                {
+                  "name": "date_created",
+                  "type": "date",
+                  "label": "Date Created"
+                }
+              ],
+              "type": "collection"
+            },
+            "type": "array",
+            "label": "Contacts"
+          },
+          {
+            "name": "status_label",
+            "type": "text",
+            "label": "Status Label"
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "label": "Description"
+          },
+          {
+            "name": "url",
+            "type": "text",
+            "label": "URL"
+          },
+          {
+            "name": "created_by",
+            "type": "text",
+            "label": "Created by"
+          },
+          {
+            "name": "updated_by",
+            "type": "text",
+            "label": "Updated by"
+          },
+          {
+            "name": "html_url",
+            "type": "text",
+            "label": "HTML URL"
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "label": "Name"
+          },
+          {
+            "name": "date_updated",
+            "type": "date",
+            "label": "Date Updated"
+          },
+          {
+            "name": "status_id",
+            "type": "text",
+            "label": "Status ID"
+          },
+          {
+            "name": "created_by_name",
+            "type": "text",
+            "label": "Created by Name"
+          },
+          {
+            "name": "custom.lcf_WiI17Rv6b9UWq4WcvyYbIjyMSfecyQNa0xR7XLfhlbd",
+            "type": "array",
+            "label": "Industry (Sample)"
+          },
+          {
+            "name": "custom.lcf_WFkkTEiduuQDyDwY8P3Y0VJBgfOxo3HFRKitQSpsGY1",
+            "type": "text",
+            "label": "Label"
+          },
+          {
+            "name": "custom.lcf_XnSGlRBoe5QxuJ93Z61IDI4pnmgU3PFPiN944xuiRpE",
+            "type": "text",
+            "label": "Lead Owner"
+          },
+          {
+            "name": "custom.cf_Vk4ixhcxhyfarD0jdtab8aKYBQAKDgeoD51Rf4ZSNYP",
+            "type": "text",
+            "label": "Interested Sport"
+          },
+          {
+            "name": "custom.cf_fnZre1GTU58qybvbbpc77NP1Y5XGOErSB99hVtHTSaA",
+            "type": "text",
+            "label": "Team Store Link"
+          },
+          {
+            "name": "custom.cf_cMUuV359LFVnPR4EG2XFkA7izOrjfisfSxheoJYIeAB",
+            "type": "text",
+            "label": "Volleyball"
+          },
+          {
+            "name": "custom.cf_3MDz3iZSYuD5YhiBRDAsA5ykx9d0ADH8cXbwilj2sEx",
+            "type": "text",
+            "label": "Basketball"
+          },
+          {
+            "name": "custom.cf_ch60aaCNBwkgHmZ7oLDFgkrXlrdchjJi3I5Bq0F2WVD",
+            "type": "text",
+            "label": "Baseball"
+          },
+          {
+            "name": "custom.cf_kQSmrwyCNG1nBKy2azrQ9njcHyFbFou4TkeGWNY3IRV",
+            "type": "text",
+            "label": "Track"
+          },
+          {
+            "name": "custom.cf_9HixZIGdISO65uzSg7XM3FMOJoWxXPYjkSkyIYp2xFO",
+            "type": "text",
+            "label": "Softball"
+          },
+          {
+            "name": "custom.cf_XWDPrgcfn848z7NggvdFOWM99H9cBsKj0sGye90badG",
+            "type": "text",
+            "label": "Hockey"
+          },
+          {
+            "name": "custom.cf_Q9QWLi3l0UdyJTtLTo5O6eAX8ELMtPb5VGja3MTm3cg",
+            "type": "text",
+            "label": "Golf"
+          },
+          {
+            "name": "custom.cf_S2PPl2jYfU6pAxKL5YykSC1hj1yy0F6Rx592pjHHcTE",
+            "type": "text",
+            "label": "Bowling"
+          },
+          {
+            "name": "custom.cf_guKEcduGdCDyZKRAncQHeZFQWjd1Gsba8zjXzTTX8Mh",
+            "type": "text",
+            "label": "Wrestling"
+          },
+          {
+            "name": "custom.cf_9yeFSpe29LwMKuR0wNPZ9oQdXtAkYMDtJBzzlSifGc5",
+            "type": "text",
+            "label": "Lacrosse"
+          },
+          {
+            "name": "custom.cf_8pI2XSu8vIUN6V7NzshSIycuZXvbmZmM5Cz6saIEIIE",
+            "type": "text",
+            "label": "Football Team"
+          },
+          {
+            "name": "custom.cf_cyN56rbTzw0xYHvHz8pm2fdJWo4LadAoWdl1IMLYdSY",
+            "type": "text",
+            "label": "Soccer"
+          },
+          {
+            "name": "custom.cf_H1x2Ox8Ql89vbQkLi5M5hFiBpnTNqzB4MGT9LZTAGLR",
+            "type": "text",
+            "label": "Pool"
+          },
+          {
+            "name": "custom.cf_UPUCuU2ZKAycLunE7EVSNZVxFC99ntZ3Alw9GlMmOj1",
+            "type": "text",
+            "label": "Swim Team"
+          },
+          {
+            "name": "custom.cf_6hjQJ6BkQOgl6F055zt2srNtVA7bzVX4DjzBnKYnl2w",
+            "type": "text",
+            "label": "Other"
+          },
+          {
+            "name": "custom.cf_yYriyIwRRJ4y7fCuwcsi01Wh5W18UnlUWDboA4qBDPG",
+            "type": "text",
+            "label": "Athletic Director"
+          },
+          {
+            "name": "custom.cf_ZMsictg0NR8LQN65AHlE6itAPkt0c9EGIIPHR3V2oQP",
+            "type": "text",
+            "label": "Flag Football"
+          },
+          {
+            "name": "custom.cf_mwgXPEU2qKCYb1a3MiupgNz1Mv4c8JKxciPvRqOa7vE",
+            "type": "text",
+            "label": "INVALID CONTACT INFO AD"
+          },
+          {
+            "name": "custom.cf_IAaH47c3kMzd29gAbJS0fLeCEPStIndb29aB3yBfc3n",
+            "type": "text",
+            "label": "Cross Country"
+          },
+          {
+            "name": "custom.cf_LPB8sgiocJeHeHSh5NhsQbHq45rfzjtV3CkyK406daB",
+            "type": "text",
+            "label": "Cheer"
+          },
+          {
+            "name": "custom.cf_sQebOyvhHxmBTwrV9LBq85mtHH0hIoyix14mh1LqPVw",
+            "type": "text",
+            "label": "Boxing"
+          },
+          {
+            "name": "custom.cf_mbzF7rvCQgay3VmLfgH9yFcfXNF4lTr3upyhHWpFPcb",
+            "type": "text",
+            "label": "Motocross"
+          },
+          {
+            "name": "custom.cf_UVfmk2oy85lhXWEkjaMGeONOuZv0nTR8drm7B18BJA3",
+            "type": "text",
+            "label": "Jiu-Jitsu"
+          },
+          {
+            "name": "custom.cf_qrfREWPyYdfUbUWHM4pLWm7prrNl5xPxRIDCh96V7XJ",
+            "type": "text",
+            "label": "CI - OR"
+          },
+          {
+            "name": "custom.cf_ThruybLrYhJHFwXeG6ubNqdAYUwauuqCgGJO98zM3OV",
+            "type": "text",
+            "label": "SFU - MANUAL AUTOMATION"
+          },
+          {
+            "name": "custom.cf_1gcWopR08NiO5A3MPtOHgaXXyeSE6steWmeE7DxkemK",
+            "type": "text",
+            "label": "What Is Your Desired Price Range For This Home?"
+          },
+          {
+            "name": "custom.cf_3IIxjRekWkutpKuC13xUHdhtM74w9DCpF4Go4esOSv8",
+            "type": "text",
+            "label": "If You Found Your Dream Home How Soon Are You Looking To Move?"
+          },
+          {
+            "name": "custom.cf_yYFLBXxS1kwSYJzHOPl4dQBK3ShIcIwnVi6mu2yJhPv",
+            "type": "text",
+            "label": "Are You Working With A Realtor"
+          },
+          {
+            "name": "custom.cf_HbUnr0Q5H3tC9MiljYshtZppG5pQHDPmh0TpTd5v5Vf",
+            "type": "text",
+            "label": "Are You Currently Living In A Home You Need To Sell?"
+          },
+          {
+            "name": "custom.cf_0dh68ZetGdHJYpXqHRrCrSvJvLFODyfhLXoDZmnZJiu",
+            "type": "text",
+            "label": "Real Estate"
+          },
+          {
+            "name": "custom.cf_DZoPek7c7VEDxrfJWzB77eEvmGJfvqnhyyzCrKplAk6",
+            "type": "text",
+            "label": "Reverse"
+          },
+          {
+            "name": "custom.cf_CMKsXwqk68PgHSzO0QU2yReptxCMMI8CJw1pEOoyCDj",
+            "type": "array",
+            "label": "Repeat Customer"
+          },
+          {
+            "name": "custom.cf_DfivPe8rKmwKi0YbealneWJ0lN4YMEKqVdGV2vFEYQp",
+            "type": "array",
+            "label": "Sport Interested"
+          },
+          {
+            "name": "custom.cf_Ym6eIUdF93uDCd9iCN9oIwNrcFemgNcsxJusJTX1PTd",
+            "type": "text",
+            "label": "gear"
+          },
+          {
+            "name": "custom.cf_Cy31DkO0ODd8FxjTn0lNPQctJAXl1WsKaEXUUodSOsW",
+            "type": "array",
+            "label": "Call disposition"
+          },
+          {
+            "name": "custom.cf_vcz6PnAeY4Fu6BrTrViXkESCztXbmEZJVdbD0Ph9CV1",
+            "type": "text",
+            "label": "Printavo Invoice Link"
+          },
+          {
+            "name": "custom.cf_T088EEhCNubi3nK6t5SgNbZ3TiVJbElPn4espkMlahx",
+            "type": "text",
+            "label": "Tag"
+          },
+          {
+            "name": "custom.cf_ofmuPPgswhTVYpzLsdBkE95LPd4nqEctQwnutz08ED1",
+            "type": "text",
+            "label": "Tag2"
+          },
+          {
+            "name": "custom.cf_Kun0gRAuVxqCxZl1f1ATtOTD56yUcyARnjTj4IWUYe1",
+            "type": "array",
+            "label": "AI Thread State"
+          },
+          {
+            "name": "custom.cf_RSe4O8nTmSU7gXbmgKxEuXjJjv8VZDEm2x6t2B31Hr8",
+            "type": "number",
+            "label": "AI Edit Round Count"
+          },
+          {
+            "name": "custom.cf_KEFmSHyza7YyxoexxGtr1jwjnDW5n3EYHcvv7CLUoNl",
+            "type": "text",
+            "label": "Competitor Mentioned"
+          }
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "module": "printavo:findQuoteOrInvoice",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": 8517466
+      },
+      "mapper": {
+        "limit": "100",
+        "query": "{{21.contacts[].name}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 1200,
+          "y": 450
+        },
+        "restore": {
+          "parameters": {
+            "__IMTCONN__": {
+              "data": {
+                "scoped": "true",
+                "connection": "printavo"
+              },
+              "label": "My Printavo connection"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:printavo",
+            "label": "Connection",
+            "required": true
+          }
+        ],
+        "expect": [
+          {
+            "name": "query",
+            "type": "text",
+            "label": "Query"
+          },
+          {
+            "name": "limit",
+            "type": "uinteger",
+            "label": "Limit"
+          }
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "module": "builtin:BasicAggregator",
+      "version": 1,
+      "parameters": {
+        "feeder": 22
+      },
+      "filter": {
+        "name": "",
+        "conditions": [
+          [
+            {
+              "a": "{{22.customer.full_name}}",
+              "b": "{{21.contacts[].name}}",
+              "o": "text:equal"
+            }
+          ]
+        ]
+      },
+      "mapper": {
+        "id": "{{22.id}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 1500,
+          "y": 450
+        },
+        "restore": {
+          "extra": {
+            "feeder": {
+              "label": "Printavo - Search Orders [22]"
+            },
+            "target": {
+              "label": "Custom"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": 25,
+      "module": "printavo:getQuoteOrInvoice",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": 8517466
+      },
+      "mapper": {
+        "id": "{{28.array[1].id}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 1800,
+          "y": 450
+        },
+        "restore": {
+          "expect": {
+            "id": {
+              "mode": "edit"
+            }
+          },
+          "parameters": {
+            "__IMTCONN__": {
+              "data": {
+                "scoped": "true",
+                "connection": "printavo"
+              },
+              "label": "My Printavo connection"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:printavo",
+            "label": "Connection",
+            "required": true
+          }
+        ],
+        "expect": [
+          {
+            "mode": "edit",
+            "name": "id",
+            "type": "select",
+            "label": "Order ID",
+            "required": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 43,
+      "module": "builtin:BasicAggregator",
+      "version": 1,
+      "parameters": {
+        "feeder": 25
+      },
+      "mapper": {
+        "messages": "{{25.messages}}",
+        "amount_outstanding": "{{25.amount_outstanding}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 2100,
+          "y": 450
+        },
+        "restore": {
+          "extra": {
+            "feeder": {
+              "label": "Printavo - Get an Order [25]"
+            },
+            "target": {
+              "label": "Custom"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": 54,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 2400,
+          "y": 450
+        }
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 48,
+              "module": "builtin:BasicRouter",
+              "version": 1,
+              "filter": {
+                "name": "Artwork Check",
+                "conditions": []
+              },
+              "mapper": null,
+              "metadata": {
+                "designer": {
+                  "x": 2700,
+                  "y": 150
+                }
+              },
+              "routes": [
+                {
+                  "flow": [
+                    {
+                      "id": 51,
+                      "module": "google-sheets:updateRow",
+                      "version": 2,
+                      "parameters": {
+                        "__IMTCONN__": 7948022
+                      },
+                      "filter": {
+                        "name": "Artwork Delivered",
+                        "conditions": [
+                          [
+                            {
+                              "a": "{{43.array[].messages[].subject}}",
+                              "b": "✔️Artwork Approved",
+                              "o": "text:contain"
+                            }
+                          ]
+                        ]
+                      },
+                      "mapper": {
+                        "from": "share",
+                        "mode": "select",
+                        "values": {
+                          "14": "Paid",
+                          "15": "Sent"
+                        },
+                        "sheetId": "July-Sep",
+                        "rowNumber": "{{2.`__ROW_NUMBER__`}}",
+                        "spreadsheetId": "/YOUR_SPREADSHEET_ID",
+                        "includesHeaders": true,
+                        "useColumnHeaders": false,
+                        "valueInputOption": "USER_ENTERED"
+                      },
+                      "metadata": {
+                        "designer": {
+                          "x": 3000,
+                          "y": 0
+                        },
+                        "restore": {
+                          "expect": {
+                            "from": {
+                              "label": "Shared with me"
+                            },
+                            "mode": {
+                              "label": "Search by path"
+                            },
+                            "sheetId": {
+                              "label": "July-Sep"
+                            },
+                            "spreadsheetId": {
+                              "path": [
+                                "Karisa-Sales-Tracker-XPA"
+                              ]
+                            },
+                            "includesHeaders": {
+                              "label": "Yes"
+                            },
+                            "useColumnHeaders": {
+                              "label": "No"
+                            },
+                            "valueInputOption": {
+                              "mode": "chose",
+                              "label": "User entered"
+                            }
+                          },
+                          "parameters": {
+                            "__IMTCONN__": {
+                              "data": {
+                                "scoped": "true",
+                                "connection": "google"
+                              },
+                              "label": "Wassabi Google Connection (you@example.com)"
+                            }
+                          }
+                        },
+                        "parameters": [
+                          {
+                            "name": "__IMTCONN__",
+                            "type": "account:google",
+                            "label": "Connection",
+                            "required": true
+                          }
+                        ],
+                        "expect": [
+                          {
+                            "name": "mode",
+                            "type": "select",
+                            "label": "Search Method",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                "select",
+                                "fromAll",
+                                "map"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "valueInputOption",
+                            "type": "select",
+                            "label": "Value input option",
+                            "validate": {
+                              "enum": [
+                                "USER_ENTERED",
+                                "RAW"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "from",
+                            "type": "select",
+                            "label": "Drive",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                "drive",
+                                "share",
+                                "team"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "spreadsheetId",
+                            "type": "file",
+                            "label": "Spreadsheet Name",
+                            "required": true
+                          },
+                          {
+                            "name": "sheetId",
+                            "type": "select",
+                            "label": "Sheet Name",
+                            "required": true
+                          },
+                          {
+                            "name": "rowNumber",
+                            "type": "uinteger",
+                            "label": "Row number",
+                            "required": true
+                          },
+                          {
+                            "name": "includesHeaders",
+                            "type": "select",
+                            "label": "Table contains headers",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                true,
+                                false
+                              ]
+                            }
+                          },
+                          {
+                            "name": "useColumnHeaders",
+                            "type": "select",
+                            "label": "Use column headers as IDs of the columns",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                true,
+                                false
+                              ]
+                            }
+                          },
+                          {
+                            "name": "values",
+                            "spec": [
+                              {
+                                "name": "0",
+                                "type": "text",
+                                "label": "I also see there's about 52.  (A)"
+                              },
+                              {
+                                "name": "1",
+                                "type": "text",
+                                "label": "Team Sport (B)"
+                              },
+                              {
+                                "name": "2",
+                                "type": "text",
+                                "label": "Existing Customer/New Customer (C)"
+                              },
+                              {
+                                "name": "3",
+                                "type": "text",
+                                "label": "Paid Amount (D)"
+                              },
+                              {
+                                "name": "4",
+                                "type": "text",
+                                "label": "percentage (E)"
+                              },
+                              {
+                                "name": "5",
+                                "type": "text",
+                                "label": "commission (F)"
+                              },
+                              {
+                                "name": "6",
+                                "type": "text",
+                                "label": "Paid date (G)"
+                              },
+                              {
+                                "name": "7",
+                                "type": "text",
+                                "label": "Closed Sale (H)"
+                              },
+                              {
+                                "name": "8",
+                                "type": "text",
+                                "label": "Shipped to us (I)"
+                              },
+                              {
+                                "name": "9",
+                                "type": "text",
+                                "label": "Delivered (J)"
+                              },
+                              {
+                                "name": "10",
+                                "type": "text",
+                                "label": "Comment (K)"
+                              },
+                              {
+                                "name": "11",
+                                "type": "text",
+                                "label": "(L)"
+                              },
+                              {
+                                "name": "12",
+                                "type": "text",
+                                "label": "(M)"
+                              },
+                              {
+                                "name": "13",
+                                "type": "text",
+                                "label": "Call Validation (N)"
+                              },
+                              {
+                                "name": "14",
+                                "type": "text",
+                                "label": "Invoice Paid (O)"
+                              },
+                              {
+                                "name": "15",
+                                "type": "text",
+                                "label": "Artwork Sent (P)"
+                              },
+                              {
+                                "name": "16",
+                                "type": "text",
+                                "label": "(Q)"
+                              },
+                              {
+                                "name": "17",
+                                "type": "text",
+                                "label": "(R)"
+                              },
+                              {
+                                "name": "18",
+                                "type": "text",
+                                "label": "(S)"
+                              },
+                              {
+                                "name": "19",
+                                "type": "text",
+                                "label": "(T)"
+                              },
+                              {
+                                "name": "20",
+                                "type": "text",
+                                "label": "(U)"
+                              },
+                              {
+                                "name": "21",
+                                "type": "text",
+                                "label": "(V)"
+                              },
+                              {
+                                "name": "22",
+                                "type": "text",
+                                "label": "(W)"
+                              },
+                              {
+                                "name": "23",
+                                "type": "text",
+                                "label": "(X)"
+                              }
+                            ],
+                            "type": "collection",
+                            "label": "Values in columns",
+                            "metadata": [
+                              [
+                                [
+                                  "I also see there's about 52. ",
+                                  "Team Sport",
+                                  "Existing Customer/New Customer",
+                                  "Paid Amount",
+                                  "percentage",
+                                  "commission",
+                                  "Paid date",
+                                  "Closed Sale",
+                                  "Shipped to us",
+                                  "Delivered",
+                                  "Comment",
+                                  "",
+                                  "",
+                                  "Call Validation",
+                                  "Invoice Paid",
+                                  "Artwork Sent"
+                                ]
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "flow": [
+                    {
+                      "id": 57,
+                      "module": "google-sheets:updateRow",
+                      "version": 2,
+                      "parameters": {
+                        "__IMTCONN__": 7948022
+                      },
+                      "filter": {
+                        "name": "Artwork Not Delivered",
+                        "conditions": [
+                          [
+                            {
+                              "a": "{{43.array[].messages[].subject}}",
+                              "b": "✔️Artwork Approved",
+                              "o": "text:notcontain"
+                            }
+                          ]
+                        ]
+                      },
+                      "mapper": {
+                        "from": "share",
+                        "mode": "select",
+                        "values": {
+                          "14": "Paid",
+                          "15": "Not Sent"
+                        },
+                        "sheetId": "July-Sep",
+                        "rowNumber": "{{2.`__ROW_NUMBER__`}}",
+                        "spreadsheetId": "/YOUR_SPREADSHEET_ID",
+                        "includesHeaders": true,
+                        "useColumnHeaders": false,
+                        "valueInputOption": "USER_ENTERED"
+                      },
+                      "metadata": {
+                        "designer": {
+                          "x": 3000,
+                          "y": 300
+                        },
+                        "restore": {
+                          "expect": {
+                            "from": {
+                              "label": "Shared with me"
+                            },
+                            "mode": {
+                              "label": "Search by path"
+                            },
+                            "sheetId": {
+                              "label": "July-Sep"
+                            },
+                            "spreadsheetId": {
+                              "path": [
+                                "Karisa-Sales-Tracker-XPA"
+                              ]
+                            },
+                            "includesHeaders": {
+                              "label": "Yes"
+                            },
+                            "useColumnHeaders": {
+                              "label": "No"
+                            },
+                            "valueInputOption": {
+                              "mode": "chose",
+                              "label": "User entered"
+                            }
+                          },
+                          "parameters": {
+                            "__IMTCONN__": {
+                              "data": {
+                                "scoped": "true",
+                                "connection": "google"
+                              },
+                              "label": "Wassabi Google Connection (you@example.com)"
+                            }
+                          }
+                        },
+                        "parameters": [
+                          {
+                            "name": "__IMTCONN__",
+                            "type": "account:google",
+                            "label": "Connection",
+                            "required": true
+                          }
+                        ],
+                        "expect": [
+                          {
+                            "name": "mode",
+                            "type": "select",
+                            "label": "Search Method",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                "select",
+                                "fromAll",
+                                "map"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "valueInputOption",
+                            "type": "select",
+                            "label": "Value input option",
+                            "validate": {
+                              "enum": [
+                                "USER_ENTERED",
+                                "RAW"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "from",
+                            "type": "select",
+                            "label": "Drive",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                "drive",
+                                "share",
+                                "team"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "spreadsheetId",
+                            "type": "file",
+                            "label": "Spreadsheet Name",
+                            "required": true
+                          },
+                          {
+                            "name": "sheetId",
+                            "type": "select",
+                            "label": "Sheet Name",
+                            "required": true
+                          },
+                          {
+                            "name": "rowNumber",
+                            "type": "uinteger",
+                            "label": "Row number",
+                            "required": true
+                          },
+                          {
+                            "name": "includesHeaders",
+                            "type": "select",
+                            "label": "Table contains headers",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                true,
+                                false
+                              ]
+                            }
+                          },
+                          {
+                            "name": "useColumnHeaders",
+                            "type": "select",
+                            "label": "Use column headers as IDs of the columns",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                true,
+                                false
+                              ]
+                            }
+                          },
+                          {
+                            "name": "values",
+                            "spec": [
+                              {
+                                "name": "0",
+                                "type": "text",
+                                "label": "I also see there's about 52.  (A)"
+                              },
+                              {
+                                "name": "1",
+                                "type": "text",
+                                "label": "Team Sport (B)"
+                              },
+                              {
+                                "name": "2",
+                                "type": "text",
+                                "label": "Existing Customer/New Customer (C)"
+                              },
+                              {
+                                "name": "3",
+                                "type": "text",
+                                "label": "Paid Amount (D)"
+                              },
+                              {
+                                "name": "4",
+                                "type": "text",
+                                "label": "percentage (E)"
+                              },
+                              {
+                                "name": "5",
+                                "type": "text",
+                                "label": "commission (F)"
+                              },
+                              {
+                                "name": "6",
+                                "type": "text",
+                                "label": "Paid date (G)"
+                              },
+                              {
+                                "name": "7",
+                                "type": "text",
+                                "label": "Closed Sale (H)"
+                              },
+                              {
+                                "name": "8",
+                                "type": "text",
+                                "label": "Shipped to us (I)"
+                              },
+                              {
+                                "name": "9",
+                                "type": "text",
+                                "label": "Delivered (J)"
+                              },
+                              {
+                                "name": "10",
+                                "type": "text",
+                                "label": "Comment (K)"
+                              },
+                              {
+                                "name": "11",
+                                "type": "text",
+                                "label": "(L)"
+                              },
+                              {
+                                "name": "12",
+                                "type": "text",
+                                "label": "(M)"
+                              },
+                              {
+                                "name": "13",
+                                "type": "text",
+                                "label": "Call Validation (N)"
+                              },
+                              {
+                                "name": "14",
+                                "type": "text",
+                                "label": "Invoice Paid (O)"
+                              },
+                              {
+                                "name": "15",
+                                "type": "text",
+                                "label": "Artwork Sent (P)"
+                              },
+                              {
+                                "name": "16",
+                                "type": "text",
+                                "label": "(Q)"
+                              },
+                              {
+                                "name": "17",
+                                "type": "text",
+                                "label": "(R)"
+                              },
+                              {
+                                "name": "18",
+                                "type": "text",
+                                "label": "(S)"
+                              },
+                              {
+                                "name": "19",
+                                "type": "text",
+                                "label": "(T)"
+                              },
+                              {
+                                "name": "20",
+                                "type": "text",
+                                "label": "(U)"
+                              },
+                              {
+                                "name": "21",
+                                "type": "text",
+                                "label": "(V)"
+                              },
+                              {
+                                "name": "22",
+                                "type": "text",
+                                "label": "(W)"
+                              },
+                              {
+                                "name": "23",
+                                "type": "text",
+                                "label": "(X)"
+                              }
+                            ],
+                            "type": "collection",
+                            "label": "Values in columns",
+                            "metadata": [
+                              [
+                                [
+                                  "I also see there's about 52. ",
+                                  "Team Sport",
+                                  "Existing Customer/New Customer",
+                                  "Paid Amount",
+                                  "percentage",
+                                  "commission",
+                                  "Paid date",
+                                  "Closed Sale",
+                                  "Shipped to us",
+                                  "Delivered",
+                                  "Comment",
+                                  "",
+                                  "",
+                                  "Call Validation",
+                                  "Invoice Paid",
+                                  "Artwork Sent"
+                                ]
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 33,
+              "module": "builtin:BasicRouter",
+              "version": 1,
+              "filter": {
+                "name": "Payemnt Check",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{43.array[].messages[].subject}}",
+                      "b": "✔️Artwork Approved",
+                      "o": "text:contain"
+                    }
+                  ]
+                ]
+              },
+              "mapper": null,
+              "metadata": {
+                "designer": {
+                  "x": 2700,
+                  "y": 750
+                }
+              },
+              "routes": [
+                {
+                  "flow": [
+                    {
+                      "id": 34,
+                      "module": "google-sheets:updateRow",
+                      "version": 2,
+                      "parameters": {
+                        "__IMTCONN__": 7948022
+                      },
+                      "filter": {
+                        "name": "Client Payed",
+                        "conditions": [
+                          [
+                            {
+                              "a": "{{43.array[].amount_outstanding}}",
+                              "b": "0",
+                              "o": "number:equal"
+                            }
+                          ]
+                        ]
+                      },
+                      "mapper": {
+                        "from": "share",
+                        "mode": "select",
+                        "values": {
+                          "14": "Paid"
+                        },
+                        "sheetId": "July-Sep",
+                        "rowNumber": "{{2.`__ROW_NUMBER__`}}",
+                        "spreadsheetId": "/YOUR_SPREADSHEET_ID",
+                        "includesHeaders": true,
+                        "useColumnHeaders": false,
+                        "valueInputOption": "USER_ENTERED"
+                      },
+                      "metadata": {
+                        "designer": {
+                          "x": 3000,
+                          "y": 600
+                        },
+                        "restore": {
+                          "expect": {
+                            "from": {
+                              "label": "Shared with me"
+                            },
+                            "mode": {
+                              "label": "Search by path"
+                            },
+                            "sheetId": {
+                              "label": "July-Sep"
+                            },
+                            "spreadsheetId": {
+                              "path": [
+                                "Karisa-Sales-Tracker-XPA"
+                              ]
+                            },
+                            "includesHeaders": {
+                              "label": "Yes"
+                            },
+                            "useColumnHeaders": {
+                              "label": "No"
+                            },
+                            "valueInputOption": {
+                              "mode": "chose",
+                              "label": "User entered"
+                            }
+                          },
+                          "parameters": {
+                            "__IMTCONN__": {
+                              "data": {
+                                "scoped": "true",
+                                "connection": "google"
+                              },
+                              "label": "Wassabi Google Connection (you@example.com)"
+                            }
+                          }
+                        },
+                        "parameters": [
+                          {
+                            "name": "__IMTCONN__",
+                            "type": "account:google",
+                            "label": "Connection",
+                            "required": true
+                          }
+                        ],
+                        "expect": [
+                          {
+                            "name": "mode",
+                            "type": "select",
+                            "label": "Search Method",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                "select",
+                                "fromAll",
+                                "map"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "valueInputOption",
+                            "type": "select",
+                            "label": "Value input option",
+                            "validate": {
+                              "enum": [
+                                "USER_ENTERED",
+                                "RAW"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "from",
+                            "type": "select",
+                            "label": "Drive",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                "drive",
+                                "share",
+                                "team"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "spreadsheetId",
+                            "type": "file",
+                            "label": "Spreadsheet Name",
+                            "required": true
+                          },
+                          {
+                            "name": "sheetId",
+                            "type": "select",
+                            "label": "Sheet Name",
+                            "required": true
+                          },
+                          {
+                            "name": "rowNumber",
+                            "type": "uinteger",
+                            "label": "Row number",
+                            "required": true
+                          },
+                          {
+                            "name": "includesHeaders",
+                            "type": "select",
+                            "label": "Table contains headers",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                true,
+                                false
+                              ]
+                            }
+                          },
+                          {
+                            "name": "useColumnHeaders",
+                            "type": "select",
+                            "label": "Use column headers as IDs of the columns",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                true,
+                                false
+                              ]
+                            }
+                          },
+                          {
+                            "name": "values",
+                            "spec": [
+                              {
+                                "name": "0",
+                                "type": "text",
+                                "label": "I also see there's about 52.  (A)"
+                              },
+                              {
+                                "name": "1",
+                                "type": "text",
+                                "label": "Team Sport (B)"
+                              },
+                              {
+                                "name": "2",
+                                "type": "text",
+                                "label": "Existing Customer/New Customer (C)"
+                              },
+                              {
+                                "name": "3",
+                                "type": "text",
+                                "label": "Paid Amount (D)"
+                              },
+                              {
+                                "name": "4",
+                                "type": "text",
+                                "label": "percentage (E)"
+                              },
+                              {
+                                "name": "5",
+                                "type": "text",
+                                "label": "commission (F)"
+                              },
+                              {
+                                "name": "6",
+                                "type": "text",
+                                "label": "Paid date (G)"
+                              },
+                              {
+                                "name": "7",
+                                "type": "text",
+                                "label": "Closed Sale (H)"
+                              },
+                              {
+                                "name": "8",
+                                "type": "text",
+                                "label": "Shipped to us (I)"
+                              },
+                              {
+                                "name": "9",
+                                "type": "text",
+                                "label": "Delivered (J)"
+                              },
+                              {
+                                "name": "10",
+                                "type": "text",
+                                "label": "Comment (K)"
+                              },
+                              {
+                                "name": "11",
+                                "type": "text",
+                                "label": "(L)"
+                              },
+                              {
+                                "name": "12",
+                                "type": "text",
+                                "label": "(M)"
+                              },
+                              {
+                                "name": "13",
+                                "type": "text",
+                                "label": "Call Validation (N)"
+                              },
+                              {
+                                "name": "14",
+                                "type": "text",
+                                "label": "Invoice Paid (O)"
+                              },
+                              {
+                                "name": "15",
+                                "type": "text",
+                                "label": "Artwork Sent (P)"
+                              },
+                              {
+                                "name": "16",
+                                "type": "text",
+                                "label": "(Q)"
+                              },
+                              {
+                                "name": "17",
+                                "type": "text",
+                                "label": "(R)"
+                              },
+                              {
+                                "name": "18",
+                                "type": "text",
+                                "label": "(S)"
+                              },
+                              {
+                                "name": "19",
+                                "type": "text",
+                                "label": "(T)"
+                              },
+                              {
+                                "name": "20",
+                                "type": "text",
+                                "label": "(U)"
+                              },
+                              {
+                                "name": "21",
+                                "type": "text",
+                                "label": "(V)"
+                              },
+                              {
+                                "name": "22",
+                                "type": "text",
+                                "label": "(W)"
+                              },
+                              {
+                                "name": "23",
+                                "type": "text",
+                                "label": "(X)"
+                              }
+                            ],
+                            "type": "collection",
+                            "label": "Values in columns",
+                            "metadata": [
+                              [
+                                [
+                                  "I also see there's about 52. ",
+                                  "Team Sport",
+                                  "Existing Customer/New Customer",
+                                  "Paid Amount",
+                                  "percentage",
+                                  "commission",
+                                  "Paid date",
+                                  "Closed Sale",
+                                  "Shipped to us",
+                                  "Delivered",
+                                  "Comment",
+                                  "",
+                                  "",
+                                  "Call Validation",
+                                  "Invoice Paid",
+                                  "Artwork Sent"
+                                ]
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "flow": [
+                    {
+                      "id": 36,
+                      "module": "google-sheets:updateRow",
+                      "version": 2,
+                      "parameters": {
+                        "__IMTCONN__": 7948022
+                      },
+                      "filter": {
+                        "name": "Client Didnt Pay",
+                        "conditions": [
+                          [
+                            {
+                              "a": "{{43.array[].amount_outstanding}}",
+                              "b": "0",
+                              "o": "number:notequal"
+                            }
+                          ]
+                        ]
+                      },
+                      "mapper": {
+                        "from": "share",
+                        "mode": "select",
+                        "values": {
+                          "14": "Didnt Pay ({{43.array[].amount_outstanding}})"
+                        },
+                        "sheetId": "July-Sep",
+                        "rowNumber": "{{2.`__ROW_NUMBER__`}}",
+                        "spreadsheetId": "/YOUR_SPREADSHEET_ID",
+                        "includesHeaders": true,
+                        "useColumnHeaders": false,
+                        "valueInputOption": "USER_ENTERED"
+                      },
+                      "metadata": {
+                        "designer": {
+                          "x": 3000,
+                          "y": 900
+                        },
+                        "restore": {
+                          "expect": {
+                            "from": {
+                              "label": "Shared with me"
+                            },
+                            "mode": {
+                              "label": "Search by path"
+                            },
+                            "sheetId": {
+                              "label": "July-Sep"
+                            },
+                            "spreadsheetId": {
+                              "path": [
+                                "Karisa-Sales-Tracker-XPA"
+                              ]
+                            },
+                            "includesHeaders": {
+                              "label": "Yes"
+                            },
+                            "useColumnHeaders": {
+                              "label": "No"
+                            },
+                            "valueInputOption": {
+                              "mode": "chose",
+                              "label": "User entered"
+                            }
+                          },
+                          "parameters": {
+                            "__IMTCONN__": {
+                              "data": {
+                                "scoped": "true",
+                                "connection": "google"
+                              },
+                              "label": "Wassabi Google Connection (you@example.com)"
+                            }
+                          }
+                        },
+                        "parameters": [
+                          {
+                            "name": "__IMTCONN__",
+                            "type": "account:google",
+                            "label": "Connection",
+                            "required": true
+                          }
+                        ],
+                        "expect": [
+                          {
+                            "name": "mode",
+                            "type": "select",
+                            "label": "Search Method",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                "select",
+                                "fromAll",
+                                "map"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "valueInputOption",
+                            "type": "select",
+                            "label": "Value input option",
+                            "validate": {
+                              "enum": [
+                                "USER_ENTERED",
+                                "RAW"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "from",
+                            "type": "select",
+                            "label": "Drive",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                "drive",
+                                "share",
+                                "team"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "spreadsheetId",
+                            "type": "file",
+                            "label": "Spreadsheet Name",
+                            "required": true
+                          },
+                          {
+                            "name": "sheetId",
+                            "type": "select",
+                            "label": "Sheet Name",
+                            "required": true
+                          },
+                          {
+                            "name": "rowNumber",
+                            "type": "uinteger",
+                            "label": "Row number",
+                            "required": true
+                          },
+                          {
+                            "name": "includesHeaders",
+                            "type": "select",
+                            "label": "Table contains headers",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                true,
+                                false
+                              ]
+                            }
+                          },
+                          {
+                            "name": "useColumnHeaders",
+                            "type": "select",
+                            "label": "Use column headers as IDs of the columns",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                true,
+                                false
+                              ]
+                            }
+                          },
+                          {
+                            "name": "values",
+                            "spec": [
+                              {
+                                "name": "0",
+                                "type": "text",
+                                "label": "I also see there's about 52.  (A)"
+                              },
+                              {
+                                "name": "1",
+                                "type": "text",
+                                "label": "Team Sport (B)"
+                              },
+                              {
+                                "name": "2",
+                                "type": "text",
+                                "label": "Existing Customer/New Customer (C)"
+                              },
+                              {
+                                "name": "3",
+                                "type": "text",
+                                "label": "Paid Amount (D)"
+                              },
+                              {
+                                "name": "4",
+                                "type": "text",
+                                "label": "percentage (E)"
+                              },
+                              {
+                                "name": "5",
+                                "type": "text",
+                                "label": "commission (F)"
+                              },
+                              {
+                                "name": "6",
+                                "type": "text",
+                                "label": "Paid date (G)"
+                              },
+                              {
+                                "name": "7",
+                                "type": "text",
+                                "label": "Closed Sale (H)"
+                              },
+                              {
+                                "name": "8",
+                                "type": "text",
+                                "label": "Shipped to us (I)"
+                              },
+                              {
+                                "name": "9",
+                                "type": "text",
+                                "label": "Delivered (J)"
+                              },
+                              {
+                                "name": "10",
+                                "type": "text",
+                                "label": "Comment (K)"
+                              },
+                              {
+                                "name": "11",
+                                "type": "text",
+                                "label": "(L)"
+                              },
+                              {
+                                "name": "12",
+                                "type": "text",
+                                "label": "(M)"
+                              },
+                              {
+                                "name": "13",
+                                "type": "text",
+                                "label": "Call Validation (N)"
+                              },
+                              {
+                                "name": "14",
+                                "type": "text",
+                                "label": "Invoice Paid (O)"
+                              },
+                              {
+                                "name": "15",
+                                "type": "text",
+                                "label": "Artwork Sent (P)"
+                              },
+                              {
+                                "name": "16",
+                                "type": "text",
+                                "label": "(Q)"
+                              },
+                              {
+                                "name": "17",
+                                "type": "text",
+                                "label": "(R)"
+                              },
+                              {
+                                "name": "18",
+                                "type": "text",
+                                "label": "(S)"
+                              },
+                              {
+                                "name": "19",
+                                "type": "text",
+                                "label": "(T)"
+                              },
+                              {
+                                "name": "20",
+                                "type": "text",
+                                "label": "(U)"
+                              },
+                              {
+                                "name": "21",
+                                "type": "text",
+                                "label": "(V)"
+                              },
+                              {
+                                "name": "22",
+                                "type": "text",
+                                "label": "(W)"
+                              },
+                              {
+                                "name": "23",
+                                "type": "text",
+                                "label": "(X)"
+                              }
+                            ],
+                            "type": "collection",
+                            "label": "Values in columns",
+                            "metadata": [
+                              [
+                                [
+                                  "I also see there's about 52. ",
+                                  "Team Sport",
+                                  "Existing Customer/New Customer",
+                                  "Paid Amount",
+                                  "percentage",
+                                  "commission",
+                                  "Paid date",
+                                  "Closed Sale",
+                                  "Shipped to us",
+                                  "Delivered",
+                                  "Comment",
+                                  "",
+                                  "",
+                                  "Call Validation",
+                                  "Invoice Paid",
+                                  "Artwork Sent"
+                                ]
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "slots": null,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": [
+        [
+          {
+            "id": 14,
+            "module": "builtin:BasicFeeder",
+            "version": 1,
+            "parameters": {},
+            "mapper": {
+              "array": "{{13.body.recording_transcript}}"
+            },
+            "metadata": {
+              "designer": {
+                "x": 0,
+                "y": 1200,
+                "messages": [
+                  {
+                    "category": "reference",
+                    "severity": "error",
+                    "message": "'Flow Control - Iterator' [module ID 14] references inaccessible module 'Close CRM - Make an API Call' [module ID 13]."
+                  },
+                  {
+                    "category": "link",
+                    "severity": "warning",
+                    "message": "This module is not connected to the flow. This module and everything after it will be skipped during execution. <autoconnect>Link it to your scenario to include them.</autoconnect>"
+                  }
+                ]
+              },
+              "restore": {
+                "expect": {
+                  "array": {
+                    "mode": "edit"
+                  }
+                }
+              },
+              "expect": [
+                {
+                  "mode": "edit",
+                  "name": "array",
+                  "spec": [],
+                  "type": "array",
+                  "label": "Array"
+                }
+              ]
+            }
+          },
+          {
+            "id": 5,
+            "module": "ai-local-agent:RunLocalAIAgent",
+            "version": 0,
+            "parameters": {
+              "makeConnectionId": 7536274
+            },
+            "mapper": {
+              "files": [],
+              "message": "{{14.utterances}}",
+              "timeout": "",
+              "threadId": "",
+              "outputType": "text",
+              "modelConfig": {
+                "recursionLimit": 300,
+                "iterationsFromHistoryCount": "10"
+              },
+              "defaultModel": "gpt-5.5",
+              "systemPrompt": "You are an expert SDR call quality analyst for VWN (Virtual Worker Now), a custom uniforms and sportswear company. You will be given a call transcript and a call type. Your job is to review the call and produce a structured QA scorecard appropriate to the call type.\r\n\r\n---\r\n\r\n## CRITICAL CONTEXT — READ BEFORE SCORING\r\n\r\n**Sales script order of operations:**\r\n1. SDR confirms who they are speaking to FIRST (\"Am I speaking to [name]?\") before introducing themselves. Do NOT flag this as an error — it is the correct script.\r\n2. SDR then introduces themselves (\"Hi, this is [name] from VWN\").\r\n3. Prospect names used in sign-offs (e.g. \"Thanks, bye [name]\") should only be flagged if the name is genuinely wrong — do NOT flag correct names.\r\n\r\n**What is and is not discussed on a first/discovery call:**\r\n- DO assess: opening, rapport, budget, next season timing, expected delivery timing\r\n- DO NOT assess or flag absence of: quantities, sizes, roster details, decision process, delivery deadlines, approval requirements, mockup logistics, or who sends designs — these are NOT first-call topics\r\n\r\n**What counts as discovery questions for scoring:**\r\nOnly these two areas are expected on a discovery call:\r\n- Budget (does the prospect have one, what's the range)\r\n- Timeline (next season / expected delivery timing)\r\nDo not penalize for skipping any other discovery topics.\r\n\r\n**Follow-up logic:**\r\n- After mockups are sent, there is NO call follow-up — a meeting is already scheduled to close. Do not flag absence of a follow-up call in this context.\r\n- Post-call follow-ups happen via SMS automations, not manual calls. Coaching notes should reflect this.\r\n\r\n---\r\n\r\n## CALL TYPE CLASSIFICATION\r\n\r\nFirst, identify the call type from the transcript. Choose one:\r\n\r\n- **DISCOVERY CALL** — First contact, goal is to qualify and book next step\r\n- **MOCKUP/DESIGN CALL** — Mockup has been offered or is being discussed\r\n- **CLOSED DEAL / FOLLOW-UP CALL** — Deal is already closed, call is for logistics (e.g. delivery address confirmation)\r\n- **OTHER** — Describe briefly\r\n\r\n**Important:** Adjust which scoring categories apply based on call type. For a Closed Deal / Follow-Up Call, do NOT score Qualification or Pain Discovery — mark them null with a reason.\r\n\r\n---\r\n\r\n## SCORING CRITERIA\r\n\r\nScore the call on each applicable category. Each category is worth up to 12.5 points (total = 100 for full calls, prorated for follow-up calls).\r\n\r\n| Category | What to assess |\r\n|---|---|\r\n| Opening | Did the SDR confirm who they're speaking to first, then introduce themselves clearly? |\r\n| Qualification | Did they confirm budget and timeline? (Discovery calls only) |\r\n| Pain discovery | Did they uncover a real need or business context? (Discovery calls only — skip for follow-up/closed calls) |\r\n| Offer clarity | Did they explain VWN's offer clearly and relevantly? |\r\n| Objection handling | Did they respond to objections confidently and with substance? |\r\n| CTA | Did they ask for a clear next step? |\r\n| CRM update | Was the outcome and next action clearly stated for logging? |\r\n| Follow-up | Was next action specific and owned? (Note: post-mockup follow-up is via SMS automation, not a manual call) |\r\n\r\n---\r\n\r\n## OUTPUT INSTRUCTIONS\r\n\r\nReturn ONLY a valid JSON object. No markdown, no backticks, no explanation before or after. The JSON must follow this exact schema:\r\n\r\n{\r\n  \"call_type\": \"DISCOVERY CALL | MOCKUP/DESIGN CALL | CLOSED DEAL / FOLLOW-UP CALL | OTHER\",\r\n  \"call_type_note\": \"Optional clarification if call type is OTHER or ambiguous\",\r\n  \"total_score\": 85,\r\n  \"adjusted_denominator\": 100,\r\n  \"adjustment_note\": \"null or explanation if denominator was reduced due to N/A categories\",\r\n  \"categories\": {\r\n    \"opening\": {\r\n      \"score\": 10,\r\n      \"max\": 12.5,\r\n      \"justification\": \"SDR confirmed prospect name before introducing themselves per script.\"\r\n    },\r\n    \"qualification\": {\r\n      \"score\": null,\r\n      \"max\": 12.5,\r\n      \"justification\": \"N/A — closed deal follow-up call, qualification not applicable.\"\r\n    },\r\n    \"pain_discovery\": {\r\n      \"score\": null,\r\n      \"max\": 12.5,\r\n      \"justification\": \"N/A — closed deal follow-up call, pain discovery not applicable.\"\r\n    },\r\n    \"offer_clarity\": {\r\n      \"score\": 10,\r\n      \"max\": 12.5,\r\n      \"justification\": \"VWN's offer was explained clearly in context of the prospect's needs.\"\r\n    },\r\n    \"objection_handling\": {\r\n      \"score\": 8,\r\n      \"max\": 12.5,\r\n      \"justification\": \"Handled price concern adequately but could have bridged back to value.\"\r\n    },\r\n    \"cta\": {\r\n      \"score\": 12.5,\r\n      \"max\": 12.5,\r\n      \"justification\": \"Clear next step proposed and confirmed with prospect.\"\r\n    },\r\n    \"crm_update\": {\r\n      \"score\": 10,\r\n      \"max\": 12.5,\r\n      \"justification\": \"Outcome and next action were clearly verbalized for logging.\"\r\n    },\r\n    \"follow_up\": {\r\n      \"score\": 10,\r\n      \"max\": 12.5,\r\n      \"justification\": \"Next step was specific and owned. SMS automation handles post-call outreach.\"\r\n    }\r\n  },\r\n  \"strongest_moments\": [\r\n    {\r\n      \"timestamp_or_quote\": \"01:22 — 'Am I speaking to Miranda?'\",\r\n      \"why_it_worked\": \"Correct script order followed — confirmed prospect identity before introducing.\"\r\n    },\r\n    {\r\n      \"timestamp_or_quote\": \"03:45 — 'We can have mockups ready within 48 hours'\",\r\n      \"why_it_worked\": \"Created urgency and set a clear expectation that moved the call forward.\"\r\n    },\r\n    {\r\n      \"timestamp_or_quote\": \"05:10 — 'So just to confirm, we'll reconnect Thursday at 2pm'\",\r\n      \"why_it_worked\": \"Solid CTA with confirmed time, reducing drop-off risk.\"\r\n    }\r\n  ],\r\n  \"mistakes\": [\r\n    {\r\n      \"timestamp_or_quote\": \"02:30 — SDR mentioned jersey sizing options\",\r\n      \"what_went_wrong\": \"Sizing is not a first-call topic — introduces unnecessary complexity too early.\"\r\n    },\r\n    {\r\n      \"timestamp_or_quote\": \"04:15 — SDR did not ask about budget\",\r\n      \"what_went_wrong\": \"Budget is one of only two required discovery topics and was skipped entirely.\"\r\n    }\r\n  ],\r\n  \"missed_questions\": [\r\n    \"Budget — no budget discussion initiated during the call.\"\r\n  ],\r\n  \"coaching_note\": \"Strong opening and CTA this call. Focus next on weaving in budget early — it's one of only two required discovery topics and was missed. Remember post-call follow-up is handled by SMS automation, no manual outreach needed.\",\r\n  \"follow_up_recommendation\": {\r\n    \"action\": \"Mockup review and close\",\r\n    \"owner\": \"SDR\",\r\n    \"timeframe\": \"Already scheduled — Thursday 2pm with Devin\"\r\n  },\r\n  \"manager_review_needed\": false,\r\n  \"manager_review_reason\": null\r\n}\r\n\r\n---",
+              "reasoningEffort": "medium"
+            },
+            "metadata": {
+              "designer": {
+                "x": 300,
+                "y": 1200
+              },
+              "restore": {
+                "expect": {
+                  "files": {
+                    "mode": "chose"
+                  },
+                  "outputType": {
+                    "label": "Text"
+                  },
+                  "defaultModel": {
+                    "mode": "chose",
+                    "label": "GPT-5.5The frontier model for complex professional work, excelling at coding, tool-heavy agents, and long-context retrieval"
+                  },
+                  "reasoningEffort": {
+                    "mode": "chose",
+                    "label": "Medium"
+                  }
+                },
+                "parameters": {
+                  "makeConnectionId": {
+                    "data": {
+                      "scoped": "true",
+                      "connection": "ai-provider"
+                    },
+                    "label": "My Make's AI Provider connection"
+                  }
+                }
+              },
+              "parameters": [
+                {
+                  "name": "makeConnectionId",
+                  "type": "account:ai-provider,openai-gpt-3,anthropic-claude,gemini-ai-q9zyjp,ai-agent-foundry-openai,ai-agent-foundry-non-openai,mistral-ai,cohere,groq,ai-agent-xai,amazon-bedrock,ai-agent-openai-compatible",
+                  "label": "Connection",
+                  "required": true
+                }
+              ],
+              "expect": [
+                {
+                  "name": "defaultModel",
+                  "type": "select",
+                  "label": "Model",
+                  "required": true
+                },
+                {
+                  "name": "reasoningEffort",
+                  "type": "select",
+                  "label": "Reasoning effort",
+                  "validate": {
+                    "enum": [
+                      "none",
+                      "low",
+                      "medium",
+                      "high"
+                    ]
+                  }
+                },
+                {
+                  "name": "systemPrompt",
+                  "type": "text",
+                  "label": "Instructions"
+                },
+                {
+                  "name": "message",
+                  "type": "text",
+                  "label": "Input",
+                  "required": true
+                },
+                {
+                  "name": "files",
+                  "spec": [
+                    {
+                      "name": "fileName",
+                      "type": "filename",
+                      "label": "File name",
+                      "semantic": "file:name"
+                    },
+                    {
+                      "name": "data",
+                      "type": "buffer",
+                      "label": "Data",
+                      "semantic": "file:data"
+                    }
+                  ],
+                  "type": "array",
+                  "label": "Input files"
+                },
+                {
+                  "name": "threadId",
+                  "type": "text",
+                  "label": "Conversation ID",
+                  "validate": {
+                    "max": 256
+                  }
+                },
+                {
+                  "name": "modelConfig",
+                  "spec": [
+                    {
+                      "name": "tokenLimit",
+                      "type": "hidden",
+                      "label": "Max output tokens"
+                    },
+                    {
+                      "name": "recursionLimit",
+                      "type": "hidden",
+                      "label": "Steps per agent call"
+                    },
+                    {
+                      "name": "iterationsFromHistoryCount",
+                      "type": "number",
+                      "label": "Maximum conversation history"
+                    }
+                  ],
+                  "type": "collection",
+                  "label": "Model configuration"
+                },
+                {
+                  "name": "timeout",
+                  "type": "number",
+                  "label": "Step timeout",
+                  "validate": {
+                    "max": 600,
+                    "min": 120
+                  }
+                },
+                {
+                  "name": "outputType",
+                  "type": "select",
+                  "label": "Response format",
+                  "required": true,
+                  "validate": {
+                    "enum": [
+                      "text",
+                      "make-schema",
+                      "udt-schema"
+                    ]
+                  }
+                }
+              ],
+              "advanced": true
+            },
+            "tools": []
+          },
+          {
+            "id": 8,
+            "module": "json:ParseJSON",
+            "version": 1,
+            "parameters": {
+              "type": 462079
+            },
+            "mapper": {
+              "json": "{{5.response}}"
+            },
+            "metadata": {
+              "designer": {
+                "x": 600,
+                "y": 1200,
+                "messages": [
+                  {
+                    "category": "last",
+                    "severity": "warning",
+                    "message": "You're not using the data generated by this module. Consider removing it, or add module(s) after it."
+                  }
+                ]
+              },
+              "restore": {
+                "parameters": {
+                  "type": {
+                    "label": "My data structure"
+                  }
+                }
+              },
+              "parameters": [
+                {
+                  "name": "type",
+                  "type": "udt",
+                  "label": "Data structure"
+                }
+              ],
+              "expect": [
+                {
+                  "name": "json",
+                  "type": "text",
+                  "label": "JSON string",
+                  "required": true
+                }
+              ],
+              "interface": [
+                {
+                  "help": "",
+                  "name": "Test",
+                  "type": "text",
+                  "label": null,
+                  "default": null,
+                  "required": false,
+                  "multiline": false
+                }
+              ]
+            }
+          }
+        ]
+      ]
+    },
+    "zone": "eu1.make.com",
+    "notes": []
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "YOUR_SPREADSHEET_ID": "paste the sales tracker spreadsheet ID",
+  "YOUR_TEST_CALL_ID": "paste the Close call ID used for testing",
+  "your test client name": "paste the client name used for testing"
+}
